@@ -1,0 +1,30 @@
+name: Python CI
+
+on:
+  push:
+    branch:
+      - main
+
+  pull_request:
+    branch:
+      - main
+
+
+jobs:
+  test:
+
+    runs_on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: action/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      
+      - name: Install pytest
+        run: uv add pytest
+      
+      - name: run test
+        run: pytest
