@@ -28,3 +28,14 @@ jobs:
 
       - name: Run tests
         run: uv run pytest
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: buil docker image
+        run: docker build -t simple calculator .
