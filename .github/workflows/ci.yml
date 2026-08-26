@@ -39,4 +39,4 @@ jobs:
         uses: actions/checkout@v4
       
       - name: buil docker image
-        run: docker build -t simple calculator .
+        run: docker build -t simple-calculator .
